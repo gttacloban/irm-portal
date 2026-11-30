@@ -6523,5 +6523,48 @@ function closePolicy(){ const el=document.getElementById('policyPopup'); if(el) 
   if (el) el.addEventListener('focus', () => { if (/^n\/a$/i.test(el.value.trim())) setTimeout(() => el.select(), 0); });
 });
 </script>
+<!-- Christmas snowfall: falls when the page opens, then fades away (does not block clicks). -->
+<canvas id="xmasSnow" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99999;transition:opacity 1.5s"></canvas>
+<script>
+(function () {
+  const cv = document.getElementById('xmasSnow');
+  if (!cv || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { if (cv) cv.remove(); return; }
+  const cx = cv.getContext('2d');
+  const RUN = 9000, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 0, H = 0;
+  function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener('resize', size);
+  const glyphs = ['❄', '❅', '❆', '•', '•', '•', '🎄', '⭐', '🎁'];
+  const N = Math.round(Math.min(140, Math.max(50, W / 9)));
+  const mk = top => {
+    const g = glyphs[Math.floor(Math.random() * glyphs.length)];
+    const emoji = /🎄|⭐|🎁/.test(g);
+    return { x: Math.random() * W, y: top ? -20 - Math.random() * H : Math.random() * -H,
+      g, s: emoji ? 14 + Math.random() * 8 : (g === '•' ? 6 + Math.random() * 8 : 12 + Math.random() * 14),
+      vy: 0.6 + Math.random() * 1.6, vx: -0.4 + Math.random() * 0.8, a: Math.random() * 6.28,
+      sw: 0.01 + Math.random() * 0.03, rot: Math.random() * 6.28, vr: -0.02 + Math.random() * 0.04, emoji };
+  };
+  const flakes = Array.from({ length: N }, () => mk(false));
+  const t0 = performance.now();
+  function frame(t) {
+    const live = t - t0 < RUN;
+    cx.clearRect(0, 0, W, H);
+    let shown = 0;
+    for (const f of flakes) {
+      f.a += f.sw; f.y += f.vy; f.x += f.vx + Math.sin(f.a) * 0.6; f.rot += f.vr;
+      if (f.y > H + 30) { if (live) Object.assign(f, mk(true)); else continue; }
+      shown++;
+      cx.save(); cx.translate(f.x, f.y); cx.rotate(f.rot);
+      cx.font = f.s + 'px serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      if (!f.emoji) { cx.fillStyle = '#ffffff'; cx.shadowColor = 'rgba(40,90,160,.55)'; cx.shadowBlur = 4; }
+      cx.fillText(f.g, 0, 0); cx.restore();
+    }
+    if (!live && t - t0 > RUN + 1200) cv.style.opacity = '0';
+    if (shown && t - t0 < RUN + 9000) requestAnimationFrame(frame);
+    else cv.remove();
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
