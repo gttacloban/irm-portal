@@ -6541,7 +6541,7 @@ function closePolicy(){ const el=document.getElementById('policyPopup'); if(el) 
     const emoji = /🎄|⭐|🎁/.test(g), word = g === 'Narvs' || g === 'Merry Christmas';
     return { x: Math.random() * W, y: top ? -20 - Math.random() * H : Math.random() * -H,
       g, word, s: word ? 15 + Math.random() * 9 : emoji ? 14 + Math.random() * 8 : (g === '•' ? 6 + Math.random() * 8 : 12 + Math.random() * 14),
-      vy: 5 + Math.random() * 6, vx: -0.4 + Math.random() * 0.8, a: Math.random() * 6.28,
+      vy: 3 + Math.random() * 4, vx: -0.4 + Math.random() * 0.8, a: Math.random() * 6.28,
       sw: 0.01 + Math.random() * 0.03, rot: word ? -0.2 + Math.random() * 0.4 : Math.random() * 6.28, vr: word ? 0 : -0.02 + Math.random() * 0.04, emoji };
   };
   const flakes = Array.from({ length: N }, () => mk(false));
