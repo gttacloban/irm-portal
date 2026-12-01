@@ -6534,14 +6534,14 @@ function closePolicy(){ const el=document.getElementById('policyPopup'); if(el) 
   let W = 0, H = 0;
   function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   size(); addEventListener('resize', size);
-  const glyphs = ['❄', '❅', '❆', '•', '•', '•', '🎄', '⭐', '🎁', 'Narvs', 'Narvs'];
-  const N = Math.round(Math.min(280, Math.max(110, W / 4.5)));
+  const glyphs = ['❄', '❄', '❄', '❅', '❅', '❅', '❆', '❆', '❆', '❄', '❅', '❆', '•', '•', '🎄', '⭐', '🎁', 'Narvs', 'Narvs'];
+  const N = Math.round(Math.min(450, Math.max(180, W / 2.8)));
   const mk = top => {
     const g = glyphs[Math.floor(Math.random() * glyphs.length)];
     const emoji = /🎄|⭐|🎁/.test(g), word = g === 'Narvs';
     return { x: Math.random() * W, y: top ? -20 - Math.random() * H : Math.random() * -H,
       g, word, s: word ? 15 + Math.random() * 9 : emoji ? 14 + Math.random() * 8 : (g === '•' ? 6 + Math.random() * 8 : 12 + Math.random() * 14),
-      vy: 1.6 + Math.random() * 2.8, vx: -0.4 + Math.random() * 0.8, a: Math.random() * 6.28,
+      vy: 2.6 + Math.random() * 4, vx: -0.4 + Math.random() * 0.8, a: Math.random() * 6.28,
       sw: 0.01 + Math.random() * 0.03, rot: word ? -0.2 + Math.random() * 0.4 : Math.random() * 6.28, vr: word ? 0 : -0.02 + Math.random() * 0.04, emoji };
   };
   const flakes = Array.from({ length: N }, () => mk(false));
