@@ -6530,7 +6530,7 @@ function closePolicy(){ const el=document.getElementById('policyPopup'); if(el) 
   const cv = document.getElementById('xmasSnow');
   if (!cv || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { if (cv) cv.remove(); return; }
   const cx = cv.getContext('2d');
-  const RUN = 15000, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const RUN = 25000, dpr = Math.min(window.devicePixelRatio || 1, 2);
   let W = 0, H = 0;
   function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   size(); addEventListener('resize', size);
