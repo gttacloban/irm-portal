@@ -6534,15 +6534,15 @@ function closePolicy(){ const el=document.getElementById('policyPopup'); if(el) 
   let W = 0, H = 0;
   function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   size(); addEventListener('resize', size);
-  const glyphs = ['❄', '❅', '❆', '•', '•', '•', '🎄', '⭐', '🎁'];
+  const glyphs = ['❄', '❅', '❆', '•', '•', '•', '🎄', '⭐', '🎁', 'Narvs', 'Narvs'];
   const N = Math.round(Math.min(140, Math.max(50, W / 9)));
   const mk = top => {
     const g = glyphs[Math.floor(Math.random() * glyphs.length)];
-    const emoji = /🎄|⭐|🎁/.test(g);
+    const emoji = /🎄|⭐|🎁/.test(g), word = g === 'Narvs';
     return { x: Math.random() * W, y: top ? -20 - Math.random() * H : Math.random() * -H,
-      g, s: emoji ? 14 + Math.random() * 8 : (g === '•' ? 6 + Math.random() * 8 : 12 + Math.random() * 14),
+      g, word, s: word ? 15 + Math.random() * 9 : emoji ? 14 + Math.random() * 8 : (g === '•' ? 6 + Math.random() * 8 : 12 + Math.random() * 14),
       vy: 0.6 + Math.random() * 1.6, vx: -0.4 + Math.random() * 0.8, a: Math.random() * 6.28,
-      sw: 0.01 + Math.random() * 0.03, rot: Math.random() * 6.28, vr: -0.02 + Math.random() * 0.04, emoji };
+      sw: 0.01 + Math.random() * 0.03, rot: word ? -0.2 + Math.random() * 0.4 : Math.random() * 6.28, vr: word ? 0 : -0.02 + Math.random() * 0.04, emoji };
   };
   const flakes = Array.from({ length: N }, () => mk(false));
   const t0 = performance.now();
@@ -6551,12 +6551,13 @@ function closePolicy(){ const el=document.getElementById('policyPopup'); if(el) 
     cx.clearRect(0, 0, W, H);
     let shown = 0;
     for (const f of flakes) {
-      f.a += f.sw; f.y += f.vy; f.x += f.vx + Math.sin(f.a) * 0.6; f.rot += f.vr;
+      f.a += f.sw; f.y += f.vy; f.x += f.vx + Math.sin(f.a) * 0.6; f.rot += f.vr; if (f.word) f.rot = Math.sin(f.a) * 0.22;
       if (f.y > H + 30) { if (live) Object.assign(f, mk(true)); else continue; }
       shown++;
       cx.save(); cx.translate(f.x, f.y); cx.rotate(f.rot);
-      cx.font = f.s + 'px serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-      if (!f.emoji) { cx.fillStyle = '#ffffff'; cx.shadowColor = 'rgba(40,90,160,.55)'; cx.shadowBlur = 4; }
+      cx.font = f.word ? ('italic 700 ' + f.s + 'px Georgia, serif') : (f.s + 'px serif'); cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      if (f.word) { cx.fillStyle = '#ffd76a'; cx.shadowColor = 'rgba(200,30,40,.8)'; cx.shadowBlur = 6; }
+      else if (!f.emoji) { cx.fillStyle = '#ffffff'; cx.shadowColor = 'rgba(40,90,160,.55)'; cx.shadowBlur = 4; }
       cx.fillText(f.g, 0, 0); cx.restore();
     }
     if (!live && t - t0 > RUN + 1200) cv.style.opacity = '0';
